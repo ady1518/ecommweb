@@ -1,23 +1,6 @@
 var express = require('express');
 var router = express.Router();
 
-const mongoose = require('mongoose');
-const userRoutes = require('./users');
-const app = express();
-
-
-app.use('/users', userRoutes);
-
-const PORT = process.env.PORT;
-app.listen(PORT, () => {
-  console.log(`Server is running on port ${PORT}`);
-});
-
-
-
-
-
-
 /* GET home page. */
 router.get('/', function(req, res, next) {
   res.render('index', { title: 'Express' });

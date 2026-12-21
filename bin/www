@@ -25,9 +25,21 @@ var server = http.createServer(app);
  * Listen on provided port, on all network interfaces.
  */
 
-server.listen(port);
 server.on('error', onError);
 server.on('listening', onListening);
+
+async function start() {
+  if (process.env.MONGODB_URI) {
+    const mongoose = require('mongoose');
+    await mongoose.connect(process.env.MONGODB_URI, { serverSelectionTimeoutMS: 5000 });
+  }
+  server.listen(port);
+}
+
+start().catch(() => {
+  console.error('Unable to connect to MongoDB. Check MONGODB_URI.');
+  process.exitCode = 1;
+});
 
 /**
  * Normalize a port into a number, string, or false.
