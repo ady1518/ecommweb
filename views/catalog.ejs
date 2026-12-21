@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catalogue · ecommweb</title>
+  <link rel="stylesheet" href="/stylesheets/catalog.css">
+  <script src="/javascripts/cart-core.js" defer></script>
+  <script src="/javascripts/cart-ui.js" defer></script>
+</head>
+<body>
+  <header class="top"><a href="/" class="brand">ecommweb</a><nav aria-label="Main"><a href="/shop" aria-current="page">Shop</a><a href="/contact">Contact</a><a href="/cart">Cart <span data-count>0</span></a></nav></header>
+  <main>
+    <h1>Product catalogue</h1>
+    <p class="muted">Fictional sample products for a local storefront demo. No real purchases.</p>
+    <form method="get" action="/shop" class="filters">
+      <label>Search<input name="q" type="search" maxlength="100" value="<%= filters.q %>" placeholder="Find products"></label>
+      <label>Category<select name="category"><option value="">All categories</option><% categories.forEach(category => { %><option value="<%= category %>" <%= category === filters.category ? 'selected' : '' %>><%= category %></option><% }) %></select></label>
+      <label>Sort<select name="sort"><option value="name" <%= filters.sort === 'name' ? 'selected' : '' %>>Name</option><option value="price-asc" <%= filters.sort === 'price-asc' ? 'selected' : '' %>>Price: low to high</option><option value="price-desc" <%= filters.sort === 'price-desc' ? 'selected' : '' %>>Price: high to low</option></select></label>
+      <button type="submit">Apply</button>
+      <a href="/shop">Reset</a>
+    </form>
+    <p role="status" data-notice></p>
+    <p class="muted"><%= products.length %> products</p>
+    <section class="products" aria-label="Products">
+      <% products.forEach(product => { %>
+      <article class="product">
+        <p class="category"><%= product.category %></p>
+        <h2><%= product.name %></h2><p><%= product.description %></p>
+        <p class="price">₹<%= product.price %></p>
+        <button type="button" data-add="<%= product.id %>" aria-label="Add <%= product.name %> to cart">Add to cart</button>
+      </article>
+      <% }) %>
+    </section>
+    <% if (!products.length) { %><p>No products matched. Try a different search.</p><% } %>
+    <noscript>Enable JavaScript to use the demo cart.</noscript>
+  </main>
+</body>
+</html>

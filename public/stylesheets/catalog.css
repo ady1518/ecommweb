@@ -1,0 +1,26 @@
+* { box-sizing: border-box; }
+body { margin: 0; color: #18252e; background: #f7f8f5; font: 16px/1.55 system-ui, sans-serif; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem max(1rem, calc((100vw - 65rem)/2)); background: #143e36; color: white; flex-wrap: wrap; }
+.top a { color: inherit; } .brand { font-weight: 750; font-size: 1.3rem; text-decoration: none; }
+nav { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+nav [aria-current] { font-weight: 700; text-decoration-thickness: 2px; }
+main { max-width: 65rem; margin: 0 auto; padding: 2rem 1rem 4rem; }
+h1 { font-size: clamp(1.9rem, 5vw, 2.7rem); margin: 0; line-height: 1.2; }
+h2 { font-size: 1.2rem; line-height: 1.3; margin: .3rem 0; }
+.muted { color: #52615d; } .category { color: #52615d; text-transform: capitalize; font-size: .85rem; margin: 0; }
+.filters { display: flex; flex-wrap: wrap; align-items: end; gap: .9rem; padding: 1rem; background: white; border: 1px solid #d9dfdb; border-radius: .7rem; }
+label { font-weight: 600; display: grid; gap: .3rem; }
+input, select, button { font: inherit; padding: .65rem .8rem; border-radius: .4rem; border: 1px solid #9aa9a1; }
+input, select { min-width: 0; background: white; color: inherit; }
+button { background: #145847; color: white; cursor: pointer; border-color: #145847; font-weight: 600; }
+button:disabled { opacity: .5; cursor: default; }
+a { color: #145847; } :focus-visible { outline: 3px solid #b65319; outline-offset: 3px; }
+.products { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap: 1rem; }
+.product, .cart-line { background: white; border: 1px solid #d9dfdb; border-radius: .7rem; padding: 1rem; }
+.product { display: flex; flex-direction: column; align-items: start; }
+.product .price { margin-top: auto; }
+.price { font-weight: 750; font-size: 1.15rem; }
+.cart-line { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; margin-bottom: .7rem; }
+.cart-line h2 { flex: 1 1 10rem; }
+[data-notice]:empty { display: none; }
+[data-notice] { background: #e5f0e9; padding: .6rem; border-radius: .4rem; }

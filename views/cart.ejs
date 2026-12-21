@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cart · ecommweb</title>
+  <link rel="stylesheet" href="/stylesheets/catalog.css">
+  <script src="/javascripts/cart-core.js" defer></script>
+  <script src="/javascripts/cart-ui.js" defer></script>
+</head>
+<body>
+  <header class="top"><a href="/" class="brand">ecommweb</a><nav aria-label="Main"><a href="/shop">Shop</a><a href="/contact">Contact</a><a href="/cart" aria-current="page">Cart <span data-count>0</span></a></nav></header>
+  <main>
+    <h1>Your demo cart</h1>
+    <p class="muted">Items are saved in this browser only. No account, order or payment is created.</p>
+    <p role="status" data-notice></p>
+    <section id="cart-lines" aria-label="Cart items">Loading cart…</section>
+    <p class="price">Total: <span id="cart-total">₹0</span></p>
+    <button type="button" id="clear-cart" disabled>Clear cart</button>
+    <a href="/shop">Continue shopping</a>
+    <noscript>Enable JavaScript to use the demo cart.</noscript>
+  </main>
+</body>
+</html>

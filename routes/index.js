@@ -1,5 +1,6 @@
 var express = require('express');
 var router = express.Router();
+const { categories, filters, listProducts } = require('../lib/catalog');
 
 /* GET home page. */
 router.get('/', function(req, res, next) {
@@ -7,7 +8,13 @@ router.get('/', function(req, res, next) {
 });
 
 router.get('/shop', function(req, res, next) {
-  res.render('shop', { title: 'Express' });
+  res.render('catalog', { products: listProducts(req.query), categories, filters: filters(req.query) });
+});
+router.get('/api/products', function(req, res) {
+  res.json({ currency: 'INR', products: listProducts(req.query) });
+});
+router.get('/cart', function(req, res) {
+  res.render('cart');
 });
 router.get('/contact', function(req, res, next) {
   res.render('contact', { title: 'Express' });
@@ -26,13 +33,13 @@ router.get('/users', function(req, res, next) {
   res.render('users', { title: 'Express' });
 });
 router.get('/shop2', function(req, res, next) {
-  res.render('shop_2', { title: 'Express' });
+  res.redirect('/shop?category=accessories');
 });
 router.get('/shop3', function(req, res, next) {
-  res.render('shop_3', { title: 'Express' });
+  res.redirect('/shop?category=home');
 });
 router.get('/shop4', function(req, res, next) {
-  res.render('shop_4', { title: 'Express' });
+  res.redirect('/shop?category=stationery');
 });
 
 module.exports = router;
